@@ -42,6 +42,16 @@ An error may have occurred while processing your request.
 
 选择一种安装方式即可。私有仓库需要当前 Git 账号有读取权限。英文原版和这个版本使用同一技能名，安装前先检查是否已有同名目录。
 
+**从外部仓库导入**　如果平台要求填写「Skill 子目录路径」，请使用以下配置。该目录包含完整的技能文件，可以单独导入。
+
+| 字段 | 填写内容 |
+| --- | --- |
+| 仓库地址 | `https://github.com/TimeCracker/asd-ste100-zh` |
+| 分支 | `main` |
+| Skill 子目录路径 | [`skills/asd-ste100`](skills/asd-ste100) |
+
+路径从仓库根目录算起，直接填写 `skills/asd-ste100`，无需添加前导斜杠或末尾的 `SKILL.md`。
+
 **多客户端共用一份**　适合 Codex、OpenCode、Gemini CLI、GitHub Copilot CLI 和 DeepSeek Harness。以下命令适用于 macOS 和 Linux。
 
 ```bash
@@ -61,7 +71,7 @@ fi
 **也可以用 [Skills CLI](https://github.com/vercel-labs/skills)**　已把本仓库克隆到开发目录时，在仓库根目录执行以下命令，按需删减客户端。此方法与上面的手动安装二选一。下列版本需要 Node.js 22.20.0 或更高版本。
 
 ```bash
-DO_NOT_TRACK=1 npx skills@1.10.1 add . --skill asd-ste100 -g -a codex claude-code opencode gemini-cli github-copilot cursor
+DO_NOT_TRACK=1 npx skills@1.10.1 add ./skills/asd-ste100 --skill asd-ste100 -g -a codex claude-code opencode gemini-cli github-copilot cursor
 ```
 
 [Agent Skills 规范](https://agentskills.io/specification)要求安装目录名与 `SKILL.md` 中的 `name` 一致。仓库名是 `asd-ste100-zh`，安装后的路径应以 **`asd-ste100/SKILL.md`** 结尾。保留整个目录，以便按需读取参考文件。安装到本机不会自动同步到其他机器或云端会话。

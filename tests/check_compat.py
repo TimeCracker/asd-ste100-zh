@@ -29,6 +29,26 @@ def stage(home, parent):
     return dest
 
 
+def check_import_copy(staged):
+    """The subdirectory must work when an importer discards the repository root."""
+    package = ROOT / "skills" / NAME
+
+    def files(folder):
+        paths = {}
+        for path in folder.rglob("*"):
+            if "__pycache__" in path.parts or path.name == ".DS_Store":
+                continue
+            require(not path.is_symlink(), f"unexpected symlink: {path}")
+            if path.is_file():
+                paths[path.relative_to(folder)] = path.read_bytes()
+        return paths
+
+    source, copy = files(staged), files(package)
+    changed = sorted(str(p) for p in source.keys() | copy.keys() if source.get(p) != copy.get(p))
+    require(not changed, f"skills/{NAME} differs from the root package: {changed}")
+    print(f"PASS  skills/{NAME} matches all {len(source)} package files")
+
+
 def check_files(skill, spec):
     body = (skill / "SKILL.md").read_text(encoding="utf-8")
     header = body.split("---\n", 2)
@@ -126,7 +146,9 @@ def main():
         root = Path(tmp).resolve()
         work = root / "empty"
         work.mkdir()
-        check_files(stage(root / "package", ".agents"), args.spec)
+        staged = stage(root / "package", ".agents")
+        check_import_copy(staged)
+        check_files(staged, args.spec)
         for client in args.clients:
             home = root / client
             skill = stage(home, ".claude" if client == "claude" else ".agents")
