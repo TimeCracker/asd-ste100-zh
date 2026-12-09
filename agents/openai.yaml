@@ -1,0 +1,13 @@
+interface:
+  display_name: STE 中英文清晰回答
+  short_description: 默认以清晰的中英文回答问题，保留事实、条件与必要深度，明确要求时退出
+  default_prompt: 用 $asd-ste100 的中文清晰表达规则回答我的问题，保留必要的细节、条件和不确定性。
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true
